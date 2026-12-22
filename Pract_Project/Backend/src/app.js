@@ -1,6 +1,10 @@
 
 require("dotenv").config();
 
+// DNS configuration
+const dns = require("dns");
+dns.setServers(["8.8.8.8", "8.8.4.4"]);
+
 const express = require("express");
 const mongoose = require("mongoose");
 const cors = require("cors");
@@ -8,6 +12,7 @@ const cookieParser = require("cookie-parser");
 const jwt = require("jsonwebtoken");
 const http = require("http");
 const { Server } = require("socket.io");
+
 const { AuthRouter } = require("./Routes/auth.routes");
 const { OwnerRouter } = require("./Routes/owner.routes");
 const { adminRouter } = require("./Routes/admin.routes");
@@ -79,7 +84,6 @@ io.use(async (socket, next) => {
 
 // 5. Real-time chat connection
 io.on("connection", (socket) => {
-
   console.log("User connected:", socket.userId);
 
   socket.join(socket.userId);
@@ -87,8 +91,7 @@ io.on("connection", (socket) => {
   socket.on("disconnect", () => {
     console.log("User disconnected:", socket.userId);
   });
-
-});
+}); 
 
 // 6. API routes
 app.use("/api/auth", AuthRouter);
@@ -117,5 +120,5 @@ mongoose.connect(process.env.DB_URL)
     });
   })
   .catch((error) => {
-    console.log("Startup error:", error.message);
+    console.log("Startup error:", error);
   });

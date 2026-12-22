@@ -15,7 +15,6 @@ const role = currentUser?.role;
   const [selectedContact, setSelectedContact] = useState(null);
   const [messages, setMessages] = useState([]);
   const [messageText, setMessageText] = useState("");
-
   const [loadingContacts, setLoadingContacts] = useState(true);
   const [loadingMessages, setLoadingMessages] = useState(false);
   const [sending, setSending] = useState(false);
@@ -70,7 +69,7 @@ const role = currentUser?.role;
   }, [currentUser?._id]);
 
   // 4. Send a request to the backend
-  async function apiRequest(path, options = {}) {
+  async function apiRequest(path, options = {}) { 
   const requestOptions = {
     method: options.method || "GET",
     credentials: "include",
@@ -102,7 +101,7 @@ const role = currentUser?.role;
 
       if (role === "employee") {
         const membersData = await apiRequest(
-          "/api/employee/team-members"
+          "/api/employee/team-members" 
         );
 
         const adminData = await apiRequest(
@@ -112,7 +111,7 @@ const role = currentUser?.role;
         let members = membersData.data;
 
         if (!members) members = membersData.members;
-        if (!members) members = membersData.employees;
+        if (!members) members = membersData.employees; 
         if (!Array.isArray(members)) members = [];
 
         let admin = adminData.admin;
@@ -197,6 +196,7 @@ const role = currentUser?.role;
       const data = await apiRequest("/api/chat/" + contact._id);
 
       let chatMessages = data.messages;
+      
 
       if (!chatMessages) chatMessages = data.data?.messages;
       if (!chatMessages) chatMessages = data.data;
