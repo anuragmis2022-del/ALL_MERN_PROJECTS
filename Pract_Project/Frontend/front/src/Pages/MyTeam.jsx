@@ -4,7 +4,37 @@ import React, { useCallback, useEffect, useState } from "react";
 import axios from "axios";
 import Navbar from "../Comp/Dashboard/Navbar";
 import Sidebar from "../Comp/Dashboard/Sidebar";
-import { Users, RefreshCw } from "lucide-react";
+import {  RefreshCw } from "lucide-react";
+
+import {
+  LayoutDashboard,
+  Users,
+  ClipboardList,
+  MessageSquare,
+} from "lucide-react";
+
+const links = [
+  {
+    label: "Dashboard",
+    icon: LayoutDashboard,
+    path: "/Dashboard",
+  },
+  {
+    label: "My Team",
+    icon: Users,
+    path: "/MyTeam",
+  },
+  {
+    label: "My Tasks",
+    icon: ClipboardList,
+    path: "/MyTasks",
+  },
+  {
+    label: "Team Chat",
+    icon: MessageSquare,
+    path: "/TeamChat",
+  },
+];
 
 function MyTeam() {
   const [employees, setEmployees] = useState([]);
@@ -60,7 +90,7 @@ function MyTeam() {
       <Navbar onSearch={setSearchTerm} />
 
       <div className="flex">
-        <Sidebar />
+        <Sidebar links={links}/>
 
         <main className="min-w-0 flex-1 p-6 md:p-7">
           {/* Page heading */}

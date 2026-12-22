@@ -219,12 +219,12 @@ const sendMessage = async (req, res, next) => {
     // Emit to the receiver's private Socket.IO room.
     const io = req.app.get("io");
 
-    if (io) {
-      io.to(receiver._id.toString()).emit(
-        "receiveMessage",
-        newMessage
-      );
-    }
+          if (io) {
+            io.to(receiver._id.toString()).emit(
+              "receiveMessage",
+              newMessage
+            );
+          }
 
     return res.status(201).json({
       success: true,

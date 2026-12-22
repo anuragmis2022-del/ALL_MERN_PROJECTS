@@ -109,8 +109,7 @@ router.patch(
 );
 
 // Get employees in the logged-in employee's team
-router.get(
-  "/team-members",
+router.get(  "/team-members",
   isLoggedIn,
   authorize("employee"),
   async (req, res) => {

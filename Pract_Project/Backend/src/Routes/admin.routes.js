@@ -34,7 +34,7 @@ router.get("/teams", isLoggedIn, authorize("admin"), async (req, res) => {
 
   // console.log("organizationid", organizationId);
   const foundTeams = await Team.find({ organizationId }).sort({
-    createdAt: -1,
+    createdAt: -1,// Newest record first
   });
 
   if (!foundTeams) {
@@ -289,8 +289,7 @@ router.patch(
    UPDATE TASK 
 */
 
-router.post(
-  "/tasks/employee/:employeeId",
+router.post("/tasks/employee/:employeeId",
   isLoggedIn,
   authorize("admin"),
   async (req, res) => {
@@ -480,8 +479,8 @@ router.get("/employees", isLoggedIn, authorize("admin"), async (req, res) => {
   });
 });
 
-router.patch(
-  "/teams/:teamId/employees/:employeeId",
+
+router.patch(  "/teams/:teamId/employees/:employeeId",
   isLoggedIn,
   authorize("admin"),
   async (req, res) => {

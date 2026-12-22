@@ -2,8 +2,15 @@ import { BACKEND_URL } from "../Utils/api.jsx";
 
 import React, { useEffect, useState } from "react";
 import axios from "axios";
-import { useSearchParams } from "react-router-dom";
 import Navbar from "../Comp/Dashboard/Navbar";
+import Sidebar from "../Comp/Dashboard/Sidebar";
+
+const links = [
+  { label: "Dashboard", path: "/Dashboard" },
+  { label: "Teams", path: "/Teams" },
+  { label: "Employees", path: "/Employees" },
+  { label: "Tasks", path: "/Tasks" },
+];
 
 function Employees() {
   const [teams, setTeams] = useState([]);
@@ -19,9 +26,6 @@ function Employees() {
   const [loadingEmployees, setLoadingEmployees] = useState(false);
   const [creating, setCreating] = useState(false);
 
-  const [searchParams] = useSearchParams();
-  const showListFirst = searchParams.get("view") === "list";
-
   const baseURL = BACKEND_URL;
 
   // Load teams
@@ -29,10 +33,9 @@ function Employees() {
     setLoadingTeams(true);
 
     try {
-      const res = await axios.get(
-        `${baseURL}/api/admin/teams`,
-        { withCredentials: true }
-      );
+      const res = await axios.get(`${baseURL}/api/admin/teams`, {
+        withCredentials: true,
+      });
 
       const teamData = res.data.data || [];
       setTeams(teamData);
@@ -55,7 +58,7 @@ function Employees() {
     try {
       const res = await axios.get(
         `${baseURL}/api/admin/teams/${teamId}/employees`,
-        { withCredentials: true }
+        { withCredentials: true },
       );
 
       setEmployees(res.data.data || []);
@@ -102,7 +105,7 @@ function Employees() {
           email: email.trim(),
           password,
         },
-        { withCredentials: true }
+        { withCredentials: true },
       );
 
       console.log("EMPLOYEE CREATED:", res.data);
@@ -117,10 +120,7 @@ function Employees() {
     } catch (error) {
       console.error("CREATE EMPLOYEE ERROR:", error);
 
-      alert(
-        error.response?.data?.message ||
-          "Could not create employee."
-      );
+      alert(error.response?.data?.message || "Could not create employee.");
     } finally {
       setCreating(false);
     }
@@ -198,9 +198,7 @@ function Employees() {
   // Create employee section
   const createEmployeeForm = (
     <div className="rounded-xl border border-gray-200 bg-white p-5">
-      <h2 className="text-sm font-bold text-gray-900">
-        Create Employee
-      </h2>
+      <h2 className="text-sm font-bold text-gray-900">Create Employee</h2>
 
       <p className="mt-1 text-sm text-gray-500">
         Add a new employee to the selected team.
@@ -254,68 +252,63 @@ function Employees() {
     <div className="min-h-screen bg-gray-50">
       <Navbar onSearch={setSearchTerm} />
 
-      <main className="p-7">
-        <div className="mb-6">
-          <p className="mb-1 text-sm text-blue-500">
-            Management
-          </p>
+      <div className="flex">
+        <Sidebar links={links} />
 
-          <h1 className="text-2xl font-bold text-gray-900">
-            Employees
-          </h1>
+        <main className="min-w-0 flex-1 p-7">
+          <div className="min-h-screen bg-gray-50">
+           
 
-          <p className="mt-1 text-sm text-gray-500">
-            View employees first or create a new employee below.
-          </p>
-        </div>
+            <main className="p-7">
+              <div className="mb-6">
+                <p className="mb-1 text-sm text-blue-500">Management</p>
 
-        {/* Team selection */}
-        <div className="mb-6 rounded-xl border border-gray-200 bg-white p-5">
-          <h2 className="mb-4 text-sm font-bold text-gray-900">
-            Select Team
-          </h2>
+                <h1 className="text-2xl font-bold text-gray-900">Employees</h1>
 
-          {loadingTeams ? (
-            <p className="text-sm text-gray-500">
-              Loading teams...
-            </p>
-          ) : teams.length === 0 ? (
-            <p className="text-sm text-gray-500">
-              No teams found. Please create a team first.
-            </p>
-          ) : (
-            <div className="flex flex-wrap gap-3">
-              {teams.map((team) => (
-                <button
-                  key={team._id}
-                  type="button"
-                  onClick={() => selectTeam(team._id)}
-                  className={`rounded-lg px-4 py-2 text-sm font-semibold ${
-                    selectedTeam === team._id
-                      ? "bg-slate-950 text-white"
-                      : "bg-gray-100 text-gray-700 hover:bg-gray-200"
-                  }`}
-                >
-                  {team.name}
-                </button>
-              ))}
-            </div>
-          )}
-        </div>
+                <p className="mt-1 text-sm text-gray-500">
+                  View employees first or create a new employee below.
+                </p>
+              </div>
 
-        {/* View All opens list before create form */}
-        {showListFirst ? (
-          <>
-            {employeeList}
-            {createEmployeeForm}
-          </>
-        ) : (
-          <>
-            {employeeList}
-            {createEmployeeForm}
-          </>
-        )}
-      </main>
+              {/* Team selection */}
+              <div className="mb-6 rounded-xl border border-gray-200 bg-white p-5">
+                <h2 className="mb-4 text-sm font-bold text-gray-900">
+                  Select Team
+                </h2>
+
+                {loadingTeams ? (
+                  <p className="text-sm text-gray-500">Loading teams...</p>
+                ) : teams.length === 0 ? (
+                  <p className="text-sm text-gray-500">
+                    No teams found. Please create a team first.
+                  </p>
+                ) : (
+                  <div className="flex flex-wrap gap-3">
+                    {teams.map((team) => (
+                      <button
+                        key={team._id}
+                        type="button"
+                        onClick={() => selectTeam(team._id)}
+                        className={`rounded-lg px-4 py-2 text-sm font-semibold ${
+                          selectedTeam === team._id
+                            ? "bg-slate-950 text-white"
+                            : "bg-gray-100 text-gray-700 hover:bg-gray-200"
+                        }`}
+                      >
+                        {team.name}
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </div>
+
+              {/* Employee list and create form */}
+              {employeeList}
+              {createEmployeeForm}
+            </main>
+          </div>
+        </main>
+      </div>
     </div>
   );
 }

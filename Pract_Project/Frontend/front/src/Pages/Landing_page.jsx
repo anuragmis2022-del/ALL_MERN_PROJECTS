@@ -15,6 +15,11 @@ import {
   Zap,
   Menu,
   X,
+  Building2,
+  CheckCircle2,
+  Clock3,
+  Target,
+  Sparkles,
 } from "lucide-react";
 
 const LandingPage = () => {
@@ -23,565 +28,876 @@ const LandingPage = () => {
 
   const goToLogin = () => {
     nav("/login");
+    setMobileMenu(false);
   };
 
+  const features = [
+    {
+      icon: LayoutDashboard,
+      title: "Role-Based Dashboards",
+      description:
+        "Separate dashboards for owners, admins and employees with tools based on their responsibilities.",
+    },
+    {
+      icon: Users,
+      title: "Team Management",
+      description:
+        "Create teams, manage employees and organize responsibilities within your organization.",
+    },
+    {
+      icon: ClipboardCheck,
+      title: "Smart Task Management",
+      description:
+        "Create tasks, assign employees, set priorities and keep track of daily work.",
+    },
+    {
+      icon: Kanban,
+      title: "Progress Tracking",
+      description:
+        "Monitor pending, in-progress and completed tasks with a clear workflow.",
+    },
+    {
+      icon: MessageSquare,
+      title: "Team Communication",
+      description:
+        "Communicate with authorized team members through an integrated chat system.",
+    },
+    {
+      icon: Zap,
+      title: "Real-Time Collaboration",
+      description:
+        "Stay connected through real-time messaging using Socket.IO.",
+    },
+  ];
+
+  const workflow = [
+    {
+      number: "01",
+      title: "Create Organization",
+      description:
+        "The owner creates and manages organizations.",
+      icon: Building2,
+    },
+    {
+      number: "02",
+      title: "Assign Administrators",
+      description:
+        "The owner creates administrators to manage each organization.",
+      icon: ShieldCheck,
+    },
+    {
+      number: "03",
+      title: "Build Teams",
+      description:
+        "Admins create teams and add employees to their organization.",
+      icon: Users,
+    },
+    {
+      number: "04",
+      title: "Manage & Track Work",
+      description:
+        "Admins assign tasks while employees update their progress.",
+      icon: Target,
+    },
+  ];
+
   return (
-    <div className="min-h-screen bg-white font-sans text-slate-900">
+    <div className="min-h-screen bg-[#080F25] text-white font-sans">
 
-      {/* ================= NAVBAR ================= */}
+      {/* NAVBAR */}
 
-      <nav className="fixed left-0 right-0 top-0 z-50 border-b border-slate-200/70 bg-white/95 backdrop-blur-xl">
-        <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-6 lg:px-8">
+      <nav className="fixed top-0 left-0 right-0 z-50 border-b border-white/10 bg-[#080F25]/90 backdrop-blur-xl">
 
-          {/* Logo */}
-          <a href="#" className="flex items-center gap-3">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-slate-950">
-              <div className="h-4 w-4 rounded-md bg-white" />
+        <div className="max-w-7xl mx-auto px-6 lg:px-8 h-[76px] flex items-center justify-between">
+
+          <button
+            onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+            className="flex items-center gap-3"
+          >
+            <div className="h-11 w-11 rounded-xl bg-gradient-to-br from-blue-500 to-cyan-400 flex items-center justify-center shadow-lg shadow-blue-500/20">
+              <span className="text-2xl font-black text-white">T</span>
             </div>
 
-            <span className="text-xl font-bold tracking-tight">
-              TeamFlow
-            </span>
-          </a>
+            <div className="text-left">
+              <h2 className="text-xl font-bold tracking-wide">
+                TeamFlow
+              </h2>
+              <p className="text-[10px] tracking-[2px] text-blue-300 uppercase">
+                Management Platform
+              </p>
+            </div>
+          </button>
 
           {/* Desktop Navigation */}
-          <div className="hidden items-center gap-8 md:flex">
-            <a
-              href="#features"
-              className="text-sm font-medium text-slate-600 transition hover:text-slate-950"
-            >
-              Features
-            </a>
 
-            <a
-              href="#workflow"
-              className="text-sm font-medium text-slate-600 transition hover:text-slate-950"
-            >
-              How it works
-            </a>
+          <div className="hidden md:flex items-center gap-9">
 
-            <a
-              href="#access"
-              className="text-sm font-medium text-slate-600 transition hover:text-slate-950"
-            >
-              Access control
-            </a>
+            {["features", "workflow", "access"].map((item) => (
+              <a
+                key={item}
+                href={`#${item}`}
+                className="text-sm text-slate-300 hover:text-cyan-300 transition capitalize"
+              >
+                {item === "access" ? "Access Control" : item}
+              </a>
+            ))}
+
           </div>
 
-          {/* Login Buttons */}
-          <div className="hidden items-center gap-3 md:flex">
+          <div className="hidden md:flex items-center gap-4">
+
             <button
               onClick={goToLogin}
-              className="rounded-lg px-4 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-100"
+              className="text-sm font-semibold text-slate-300 hover:text-white transition"
             >
-              Sign in
+              Sign In
             </button>
 
             <button
               onClick={goToLogin}
-              className="flex items-center gap-2 rounded-lg bg-slate-950 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-slate-800"
+              className="flex items-center gap-2 bg-blue-600 hover:bg-blue-500 px-5 py-3 rounded-xl text-sm font-semibold transition shadow-lg shadow-blue-600/20"
             >
-              Get started
+              Get Started
               <ArrowRight size={16} />
             </button>
+
           </div>
 
-          {/* Mobile Menu Button */}
+          {/* Mobile Menu */}
+
           <button
             onClick={() => setMobileMenu(!mobileMenu)}
-            className="rounded-lg p-2 text-slate-700 md:hidden"
-            aria-label="Toggle navigation menu"
-            aria-expanded={mobileMenu}
+            className="md:hidden p-2 rounded-lg hover:bg-white/10"
           >
-            {mobileMenu ? <X size={22} /> : <Menu size={22} />}
+            {mobileMenu ? <X size={24} /> : <Menu size={24} />}
           </button>
+
         </div>
 
-        {/* Mobile Navigation */}
         {mobileMenu && (
-          <div className="border-t border-slate-200 bg-white px-6 py-5 md:hidden">
-            <div className="flex flex-col gap-5">
+          <div className="md:hidden bg-[#101C38] border-t border-white/10 p-6 space-y-5">
 
+            {["features", "workflow", "access"].map((item) => (
               <a
-                href="#features"
+                key={item}
+                href={`#${item}`}
                 onClick={() => setMobileMenu(false)}
-                className="text-sm font-medium"
+                className="block text-sm text-slate-300 capitalize"
               >
-                Features
+                {item === "access" ? "Access Control" : item}
               </a>
+            ))}
 
-              <a
-                href="#workflow"
-                onClick={() => setMobileMenu(false)}
-                className="text-sm font-medium"
-              >
-                How it works
-              </a>
+            <button
+              onClick={goToLogin}
+              className="w-full bg-blue-600 py-3 rounded-xl font-semibold"
+            >
+              Sign In / Get Started
+            </button>
 
-              <a
-                href="#access"
-                onClick={() => setMobileMenu(false)}
-                className="text-sm font-medium"
-              >
-                Access control
-              </a>
-
-              <div className="border-t border-slate-200 pt-5">
-                <button
-                  onClick={goToLogin}
-                  className="mb-3 w-full rounded-lg border border-slate-200 px-4 py-2.5 text-sm font-semibold"
-                >
-                  Sign in
-                </button>
-
-                <button
-                  onClick={goToLogin}
-                  className="w-full rounded-lg bg-slate-950 px-4 py-2.5 text-sm font-semibold text-white"
-                >
-                  Get started
-                </button>
-              </div>
-            </div>
           </div>
         )}
+
       </nav>
 
       <main>
 
-        {/* ================= HERO ================= */}
+        {/* HERO SECTION */}
 
-        <section className="relative overflow-hidden pt-28">
-          <div className="pointer-events-none absolute inset-0 -z-10">
-            <div className="absolute left-1/2 top-0 h-[600px] w-[1000px] -translate-x-1/2 rounded-full bg-slate-100 blur-3xl" />
-          </div>
+        <section className="relative pt-32 pb-20 lg:pt-40 lg:pb-28 overflow-hidden">
 
-          <div className="mx-auto max-w-7xl px-6 pb-20 pt-14 lg:px-8 lg:pb-24">
-            <div className="mx-auto max-w-4xl text-center">
+          {/* Background Effects */}
 
-              <div className="mb-7 inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-4 py-2 shadow-sm">
-                <span className="h-2 w-2 rounded-full bg-emerald-500" />
+          <div className="absolute top-10 left-1/4 w-96 h-96 bg-blue-600/20 blur-[140px] rounded-full pointer-events-none" />
 
-                <span className="text-sm font-medium text-slate-600">
-                  Built for modern organizations
+          <div className="absolute right-0 top-40 w-96 h-96 bg-cyan-500/10 blur-[130px] rounded-full pointer-events-none" />
+
+          <div className="relative max-w-7xl mx-auto px-6 lg:px-8 grid lg:grid-cols-2 gap-16 items-center">
+
+            {/* Left Content */}
+
+            <div>
+
+              <div className="inline-flex items-center gap-2 rounded-full border border-blue-400/20 bg-blue-500/10 px-4 py-2 mb-8">
+
+                <Sparkles size={15} className="text-cyan-300" />
+
+                <span className="text-xs sm:text-sm text-blue-200 font-medium">
+                  One Platform. Every Team.
                 </span>
 
-                <ChevronRight
-                  size={14}
-                  className="text-slate-400"
-                />
+                <ChevronRight size={15} className="text-blue-300" />
+
               </div>
 
-              <h1 className="text-4xl font-bold leading-tight tracking-tight text-slate-950 sm:text-6xl lg:text-7xl">
-                Run your organization.
+              <h1 className="text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-bold leading-[1.12] tracking-tight">
+
+                Manage Teams.
                 <br />
 
-                <span className="text-slate-400">
-                  Empower your teams.
+                <span className="bg-gradient-to-r from-blue-400 via-cyan-300 to-blue-300 bg-clip-text text-transparent">
+                  Simplify Work.
                 </span>
+
+                <br />
+
+                Achieve More.
+
               </h1>
 
-              <p className="mx-auto mt-7 max-w-2xl text-base leading-8 text-slate-600 sm:text-lg">
-                A focused workspace for managing organizations,
-                empowering admins, organizing teams, tracking work,
-                and keeping everyone connected.
+              <p className="mt-7 text-base sm:text-lg leading-8 text-slate-400 max-w-xl">
+
+                Bring your entire organization together. Manage
+                administrators, organize teams, assign tasks,
+                monitor progress and communicate — all in one
+                centralized workspace.
+
               </p>
 
-              <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
+              <div className="mt-9 flex flex-col sm:flex-row gap-4">
+
                 <button
                   onClick={goToLogin}
-                  className="group flex w-full items-center justify-center gap-2 rounded-xl bg-slate-950 px-7 py-3.5 text-sm font-semibold text-white shadow-lg shadow-slate-950/10 transition hover:bg-slate-800 sm:w-auto"
+                  className="flex items-center justify-center gap-3 bg-blue-600 hover:bg-blue-500 px-7 py-4 rounded-xl font-semibold shadow-xl shadow-blue-600/20 transition hover:-translate-y-1"
                 >
-                  Get started
-
-                  <ArrowRight
-                    size={17}
-                    className="transition group-hover:translate-x-1"
-                  />
+                  Explore TeamFlow
+                  <ArrowRight size={19} />
                 </button>
 
                 <a
-                  href="#workflow"
-                  className="flex w-full items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-7 py-3.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 sm:w-auto"
+                  href="#features"
+                  className="flex items-center justify-center gap-2 border border-white/15 bg-white/5 hover:bg-white/10 px-7 py-4 rounded-xl font-semibold transition"
                 >
-                  See how it works
+                  Discover Features
+                  <ChevronRight size={18} />
                 </a>
+
               </div>
 
-              <p className="mt-5 text-xs text-slate-400">
-                Built for structured team management
-              </p>
+              <div className="mt-9 flex flex-wrap gap-x-7 gap-y-3 text-sm text-slate-400">
+
+                <div className="flex items-center gap-2">
+                  <CheckCircle2 size={17} className="text-cyan-400" />
+                  Role-Based Access
+                </div>
+
+                <div className="flex items-center gap-2">
+                  <CheckCircle2 size={17} className="text-cyan-400" />
+                  Task Tracking
+                </div>
+
+                <div className="flex items-center gap-2">
+                  <CheckCircle2 size={17} className="text-cyan-400" />
+                  Team Collaboration
+                </div>
+
+              </div>
+
             </div>
+
+            {/* Right Dashboard Preview */}
+
+            <div className="relative">
+
+              <div className="absolute -inset-5 bg-blue-500/10 blur-3xl rounded-full" />
+
+              <div className="relative rounded-2xl border border-white/10 bg-[#111D37] shadow-2xl shadow-black/40 overflow-hidden">
+
+                {/* Dashboard Header */}
+
+                <div className="flex items-center justify-between px-5 py-4 border-b border-white/10">
+
+                  <div className="flex items-center gap-3">
+
+                    <div className="h-9 w-9 rounded-lg bg-blue-600 flex items-center justify-center">
+                      <LayoutDashboard size={18} />
+                    </div>
+
+                    <div>
+                      <h3 className="text-sm font-bold">Team Dashboard</h3>
+                      <p className="text-[10px] text-slate-400">
+                        Organization Workspace
+                      </p>
+                    </div>
+
+                  </div>
+
+                  <div className="flex gap-1.5">
+                    <div className="h-2.5 w-2.5 bg-red-400 rounded-full" />
+                    <div className="h-2.5 w-2.5 bg-yellow-400 rounded-full" />
+                    <div className="h-2.5 w-2.5 bg-green-400 rounded-full" />
+                  </div>
+
+                </div>
+
+                <div className="p-5 sm:p-7">
+
+                  <div className="mb-6">
+                    <p className="text-xs text-slate-400">Overview</p>
+                    <h3 className="text-xl font-bold mt-1">
+                      Workspace Overview
+                    </h3>
+                  </div>
+
+                  {/* Stats Cards - Illustrative UI */}
+
+                  <div className="grid grid-cols-2 gap-3">
+
+                    <div className="rounded-xl border border-blue-400/10 bg-blue-500/10 p-4">
+                      <div className="flex justify-between items-center">
+                        <Users size={20} className="text-blue-400" />
+                        <span className="text-[10px] text-slate-400">Teams</span>
+                      </div>
+                      <h3 className="text-2xl font-bold mt-3">Teams</h3>
+                      <p className="text-xs text-slate-400 mt-1">
+                        Organized workforce
+                      </p>
+                    </div>
+
+                    <div className="rounded-xl border border-cyan-400/10 bg-cyan-500/10 p-4">
+                      <div className="flex justify-between items-center">
+                        <ClipboardCheck size={20} className="text-cyan-400" />
+                        <span className="text-[10px] text-slate-400">Tasks</span>
+                      </div>
+                      <h3 className="text-2xl font-bold mt-3">Tasks</h3>
+                      <p className="text-xs text-slate-400 mt-1">
+                        Work management
+                      </p>
+                    </div>
+
+                  </div>
+
+                  {/* Task Progress */}
+
+                  <div className="mt-5 rounded-xl border border-white/10 bg-white/[0.03] p-5">
+
+                    <div className="flex items-center justify-between mb-5">
+                      <h3 className="text-sm font-semibold">
+                        Task Workflow
+                      </h3>
+                      <Kanban size={18} className="text-blue-400" />
+                    </div>
+
+                    <div className="space-y-4">
+
+                      {[
+                        {
+                          title: "To Do",
+                          color: "bg-slate-400",
+                          width: "35%",
+                        },
+                        {
+                          title: "In Progress",
+                          color: "bg-blue-500",
+                          width: "65%",
+                        },
+                        {
+                          title: "Completed",
+                          color: "bg-emerald-500",
+                          width: "85%",
+                        },
+                      ].map((item) => (
+
+                        <div key={item.title}>
+
+                          <div className="flex justify-between text-xs mb-2">
+                            <span className="text-slate-300">{item.title}</span>
+                            <span className="text-slate-500">Workflow</span>
+                          </div>
+
+                          <div className="h-2 rounded-full bg-white/10 overflow-hidden">
+                            <div
+                              className={`h-full ${item.color} rounded-full`}
+                              style={{ width: item.width }}
+                            />
+                          </div>
+
+                        </div>
+
+                      ))}
+
+                    </div>
+
+                  </div>
+
+                  {/* Bottom Info */}
+
+                  <div className="mt-5 flex items-center justify-between rounded-xl bg-gradient-to-r from-blue-600/20 to-cyan-500/10 border border-blue-400/10 p-4">
+
+                    <div className="flex items-center gap-3">
+                      <MessageSquare size={20} className="text-cyan-300" />
+                      <div>
+                        <p className="text-xs font-semibold">
+                          Team Communication
+                        </p>
+                        <p className="text-[10px] text-slate-400">
+                          Stay connected with your team
+                        </p>
+                      </div>
+                    </div>
+
+                    <Zap size={19} className="text-cyan-300" />
+
+                  </div>
+
+                </div>
+
+              </div>
+
+              {/* Floating Label */}
+
+              <div className="absolute -bottom-5 -left-3 sm:-left-8 bg-[#172747] border border-blue-400/20 rounded-xl p-4 shadow-xl flex items-center gap-3">
+
+                <div className="h-10 w-10 rounded-lg bg-emerald-500/15 flex items-center justify-center">
+                  <CircleCheck size={22} className="text-emerald-400" />
+                </div>
+
+                <div>
+                  <p className="text-sm font-bold">Work Organized</p>
+                  <p className="text-[10px] text-slate-400">
+                    Everything in one workspace
+                  </p>
+                </div>
+
+              </div>
+
+            </div>
+
           </div>
+
         </section>
 
-        {/* ================= FEATURES ================= */}
+        {/* FEATURES */}
 
         <section
           id="features"
-          className="scroll-mt-24 border-t border-slate-100 py-20 lg:py-24"
+          className="scroll-mt-24 py-24 bg-[#0D1830] border-y border-white/5"
         >
-          <div className="mx-auto max-w-7xl px-6 lg:px-8">
 
-            <div className="max-w-2xl">
-              <p className="text-sm font-semibold text-slate-500">
-                ONE WORKSPACE
-              </p>
+          <div className="max-w-7xl mx-auto px-6 lg:px-8">
 
-              <h2 className="mt-4 text-3xl font-bold tracking-tight text-slate-950 sm:text-5xl">
-                Everything your teams need to work together.
+            <div className="text-center max-w-3xl mx-auto">
+
+              <span className="text-sm font-bold tracking-[3px] text-cyan-400">
+                POWERFUL FEATURES
+              </span>
+
+              <h2 className="mt-5 text-3xl sm:text-5xl font-bold leading-tight">
+                Everything your team needs.
+                <span className="block text-slate-400">
+                  Nothing gets lost.
+                </span>
               </h2>
 
-              <p className="mt-5 text-base leading-8 text-slate-600 sm:text-lg">
-                Give your admins the tools to manage people and
-                teams, while employees stay focused on the work
-                assigned to them.
+              <p className="mt-6 text-slate-400 leading-8">
+                A centralized platform designed to simplify
+                organization management and improve team
+                collaboration.
               </p>
+
             </div>
 
-            <div className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+            <div className="mt-16 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
 
-              <FeatureCard
-                icon={LayoutDashboard}
-                title="Role-specific dashboards"
-                description="Give owners, admins and employees a focused workspace based on their responsibilities."
-              />
+              {features.map((feature, index) => {
 
-              <FeatureCard
-                icon={Users}
-                title="Team management"
-                description="Admins can create teams, organize employees and keep responsibilities clearly defined."
-              />
+                const Icon = feature.icon;
 
-              <FeatureCard
-                icon={ClipboardCheck}
-                title="Task management"
-                description="Create, assign, prioritize and track work across your teams."
-              />
+                return (
 
-              <FeatureCard
-                icon={Kanban}
-                title="Progress tracking"
-                description="See what is pending, in progress and completed across your organization."
-              />
+                  <div
+                    key={feature.title}
+                    className="group relative overflow-hidden rounded-2xl border border-white/10 bg-[#14213D] p-7 transition duration-300 hover:-translate-y-2 hover:border-blue-400/40 hover:shadow-xl hover:shadow-blue-950/40"
+                  >
 
-              <FeatureCard
-                icon={MessageSquare}
-                title="Team chat"
-                description="Keep team conversations connected to the people doing the work."
-              />
+                    <div className="absolute -right-10 -top-10 h-32 w-32 bg-blue-500/10 blur-3xl rounded-full group-hover:bg-cyan-400/20 transition" />
 
-              <FeatureCard
-                icon={Zap}
-                title="Real-time collaboration"
-                description="Keep teams synchronized with real-time messages and task updates."
-              />
+                    <div className="relative">
+
+                      <div className="h-14 w-14 rounded-2xl bg-gradient-to-br from-blue-500/20 to-cyan-400/10 border border-blue-400/20 flex items-center justify-center group-hover:from-blue-600 group-hover:to-cyan-500 transition duration-300">
+
+                        <Icon
+                          size={25}
+                          className="text-cyan-300 group-hover:text-white transition"
+                        />
+
+                      </div>
+
+                      <h3 className="mt-7 text-xl font-bold">
+                        {feature.title}
+                      </h3>
+
+                      <p className="mt-3 text-sm leading-7 text-slate-400">
+                        {feature.description}
+                      </p>
+
+                      <div className="mt-6 flex items-center gap-2 text-sm text-blue-300 font-semibold">
+                        Built for productivity
+                        <ArrowRight size={15} />
+                      </div>
+
+                    </div>
+
+                  </div>
+
+                );
+
+              })}
+
             </div>
+
           </div>
+
         </section>
 
-        {/* ================= WORKFLOW ================= */}
+        {/* WORKFLOW */}
 
         <section
           id="workflow"
-          className="scroll-mt-24 bg-slate-950 py-20 text-white lg:py-24"
+          className="scroll-mt-24 py-24"
         >
-          <div className="mx-auto max-w-7xl px-6 lg:px-8">
 
-            <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
+          <div className="max-w-7xl mx-auto px-6 lg:px-8">
+
+            <div className="grid lg:grid-cols-2 gap-16 items-center">
 
               <div>
-                <p className="text-sm font-semibold text-slate-400">
-                  STRUCTURED FROM THE TOP DOWN
-                </p>
 
-                <h2 className="mt-4 text-3xl font-bold tracking-tight sm:text-5xl">
-                  You manage the
-                  <br />
-                  organization.
-                  <br />
-                  Admins run the teams.
+                <span className="text-sm font-bold tracking-[3px] text-cyan-400">
+                  HOW TEAMFLOW WORKS
+                </span>
+
+                <h2 className="mt-5 text-3xl sm:text-5xl font-bold leading-tight">
+                  From organization setup
+                  <span className="block text-blue-400">
+                    to task completion.
+                  </span>
                 </h2>
 
-                <p className="mt-6 max-w-lg text-base leading-8 text-slate-400 sm:text-lg">
-                  Keep platform-level control at the top while
-                  giving admins the responsibility to manage the
-                  people and work within their organization.
-                </p>
-              </div>
-
-              <div className="space-y-4">
-
-                <WorkflowStep
-                  number="01"
-                  title="Owner creates the organization"
-                  description="Set up and manage your organizations from the platform level."
-                />
-
-                <WorkflowStep
-                  number="02"
-                  title="Owner creates administrators"
-                  description="Give trusted administrators responsibility for running each organization."
-                />
-
-                <WorkflowStep
-                  number="03"
-                  title="Admins build their teams"
-                  description="Admins create teams, add employees and organize the people they manage."
-                />
-
-                <WorkflowStep
-                  number="04"
-                  title="Admins manage the work"
-                  description="Create tasks, assign employees, track progress and manage team collaboration."
-                />
-
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* ================= ACCESS CONTROL ================= */}
-
-        <section
-          id="access"
-          className="scroll-mt-24 py-20 lg:py-24"
-        >
-          <div className="mx-auto max-w-7xl px-6 lg:px-8">
-
-            <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
-
-              <div>
-                <div className="inline-flex rounded-xl bg-slate-100 p-3">
-                  <ShieldCheck
-                    size={25}
-                    className="text-slate-800"
-                  />
-                </div>
-
-                <h2 className="mt-6 text-3xl font-bold tracking-tight sm:text-5xl">
-                  Clear roles.
-                  <br />
-                  Clear responsibility.
-                </h2>
-
-                <p className="mt-6 text-base leading-8 text-slate-600 sm:text-lg">
-                  Access starts at the administrator level. Admins
-                  manage the people, teams and work inside their
-                  organization, while employees focus on execution.
-                </p>
-
-                <div className="mt-8 space-y-4">
-                  {[
-                    "Owner controls organizations and administrators",
-                    "Admins manage teams and employees",
-                    "Admins create and assign tasks",
-                    "Employees manage their assigned work",
-                    "Team members collaborate through team chat",
-                  ].map((item) => (
-                    <div
-                      key={item}
-                      className="flex items-center gap-3"
-                    >
-                      <CircleCheck
-                        size={19}
-                        className="shrink-0 text-emerald-600"
-                      />
-
-                      <span className="text-sm font-medium text-slate-700">
-                        {item}
-                      </span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              <div className="grid gap-4">
-
-                <RoleCard
-                  role="OWNER"
-                  title="Platform Owner"
-                  description="Controls the organization layer and administrator access."
-                  items={[
-                    "Create organizations",
-                    "Manage organizations",
-                    "Create administrators",
-                  ]}
-                />
-
-                <RoleCard
-                  role="ADMIN"
-                  title="Organization Admin"
-                  description="The operational layer responsible for people and work."
-                  items={[
-                    "Manage teams",
-                    "Create and manage employees",
-                    "Create and assign tasks",
-                    "Manage team collaboration",
-                  ]}
-                />
-
-                <RoleCard
-                  role="EMPLOYEE"
-                  title="Team Member"
-                  description="Focuses on assigned work and team collaboration."
-                  items={[
-                    "View assigned tasks",
-                    "Update task status",
-                    "Participate in team chat",
-                  ]}
-                />
-
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* ================= CALL TO ACTION ================= */}
-
-        <section className="px-6 pb-20 lg:px-8 lg:pb-24">
-          <div className="mx-auto max-w-7xl overflow-hidden rounded-3xl bg-slate-100">
-
-            <div className="relative px-6 py-16 text-center sm:px-12 lg:px-20">
-              <div className="pointer-events-none absolute left-1/2 top-0 h-64 w-64 -translate-x-1/2 rounded-full bg-white blur-3xl" />
-
-              <div className="relative z-10">
-                <h2 className="text-3xl font-bold tracking-tight text-slate-950 sm:text-5xl">
-                  Give your admins
-                  <br />
-                  the power to run their teams.
-                </h2>
-
-                <p className="mx-auto mt-5 max-w-xl text-base leading-8 text-slate-600 sm:text-lg">
-                  Create the structure, empower your administrators,
-                  and give every team member a clear place to work.
+                <p className="mt-7 text-slate-400 leading-8 text-lg">
+                  TeamFlow follows a structured hierarchy.
+                  Every role has clear responsibilities,
+                  helping organizations maintain control
+                  and manage their daily operations.
                 </p>
 
                 <button
                   onClick={goToLogin}
-                  className="mt-8 inline-flex items-center gap-2 rounded-xl bg-slate-950 px-7 py-3.5 text-sm font-semibold text-white shadow-lg transition hover:bg-slate-800"
+                  className="mt-8 inline-flex items-center gap-3 rounded-xl bg-blue-600 hover:bg-blue-500 px-6 py-3.5 font-semibold transition"
                 >
-                  Get started
-                  <ArrowRight size={17} />
+                  Enter Your Workspace
+                  <ArrowRight size={18} />
                 </button>
+
               </div>
+
+              <div className="relative">
+
+                <div className="absolute left-8 top-8 bottom-8 w-px bg-gradient-to-b from-blue-400 via-cyan-400 to-emerald-400/30" />
+
+                <div className="space-y-5">
+
+                  {workflow.map((step) => {
+
+                    const Icon = step.icon;
+
+                    return (
+
+                      <div
+                        key={step.number}
+                        className="relative flex gap-5 items-start rounded-2xl border border-white/10 bg-[#111D37] p-5 sm:p-6 hover:border-blue-400/30 transition"
+                      >
+
+                        <div className="relative z-10 h-12 w-12 shrink-0 rounded-xl bg-[#1B3560] border border-blue-400/20 flex items-center justify-center">
+                          <Icon size={22} className="text-cyan-300" />
+                        </div>
+
+                        <div className="flex-1">
+                          <div className="text-xs text-blue-400 font-bold tracking-widest mb-2">
+                            STEP {step.number}
+                          </div>
+
+                          <h3 className="text-lg font-bold">
+                            {step.title}
+                          </h3>
+
+                          <p className="mt-2 text-sm leading-6 text-slate-400">
+                            {step.description}
+                          </p>
+                        </div>
+
+                        <ChevronRight size={19} className="text-slate-500 mt-3" />
+
+                      </div>
+
+                    );
+
+                  })}
+
+                </div>
+
+              </div>
+
             </div>
+
           </div>
+
         </section>
+
+        {/* ACCESS CONTROL */}
+
+        <section
+          id="access"
+          className="scroll-mt-24 py-24 bg-[#0D1830] border-y border-white/5"
+        >
+
+          <div className="max-w-7xl mx-auto px-6 lg:px-8">
+
+            <div className="text-center max-w-3xl mx-auto">
+
+              <span className="text-sm font-bold tracking-[3px] text-cyan-400">
+                ROLE-BASED ACCESS
+              </span>
+
+              <h2 className="mt-5 text-3xl sm:text-5xl font-bold">
+                One organization.
+                <span className="block text-slate-400">
+                  Three levels of responsibility.
+                </span>
+              </h2>
+
+              <p className="mt-6 text-slate-400 leading-8">
+                Each role gets access to the functionality
+                required for its responsibilities.
+              </p>
+
+            </div>
+
+            <div className="mt-16 grid md:grid-cols-3 gap-6">
+
+              <RoleCard
+                role="OWNER"
+                title="Platform Owner"
+                description="Manage organizations and administrator access."
+                icon={Building2}
+                items={[
+                  "Create organizations",
+                  "Manage organizations",
+                  "Create administrators",
+                ]}
+                color="blue"
+              />
+
+              <RoleCard
+                role="ADMIN"
+                title="Organization Admin"
+                description="Manage employees, teams and daily operations."
+                icon={ShieldCheck}
+                items={[
+                  "Create and manage teams",
+                  "Add and manage employees",
+                  "Create and assign tasks",
+                  "Monitor task progress",
+                ]}
+                color="cyan"
+              />
+
+              <RoleCard
+                role="EMPLOYEE"
+                title="Team Member"
+                description="Focus on assigned work and collaboration."
+                icon={Users}
+                items={[
+                  "View assigned tasks",
+                  "Update task status",
+                  "Access team chat",
+                ]}
+                color="emerald"
+              />
+
+            </div>
+
+          </div>
+
+        </section>
+
+        {/* CTA */}
+
+        <section className="py-24 px-6">
+
+          <div className="relative max-w-7xl mx-auto overflow-hidden rounded-3xl border border-blue-400/20 bg-gradient-to-br from-[#143D78] via-[#12356A] to-[#0D1C39] p-10 sm:p-16 text-center">
+
+            <div className="absolute -top-32 -left-20 w-96 h-96 bg-blue-400/20 rounded-full blur-[100px]" />
+
+            <div className="absolute -bottom-40 -right-10 w-96 h-96 bg-cyan-400/15 rounded-full blur-[100px]" />
+
+            <div className="relative z-10">
+
+              <div className="inline-flex items-center gap-2 bg-white/10 border border-white/10 px-4 py-2 rounded-full text-sm text-cyan-200">
+                <Sparkles size={15} />
+                Work Better Together
+              </div>
+
+              <h2 className="mt-7 text-3xl sm:text-5xl lg:text-6xl font-bold leading-tight">
+                Bring your entire team
+                <span className="block text-cyan-300">
+                  into one workspace.
+                </span>
+              </h2>
+
+              <p className="mt-6 max-w-2xl mx-auto text-blue-100/80 leading-8">
+                Organize your people, simplify your workflow
+                and keep your organization moving forward
+                with TeamFlow.
+              </p>
+
+              <button
+                onClick={goToLogin}
+                className="mt-9 inline-flex items-center gap-3 bg-white text-blue-900 hover:bg-cyan-50 px-8 py-4 rounded-xl font-bold shadow-xl transition hover:-translate-y-1"
+              >
+                Get Started
+                <ArrowRight size={19} />
+              </button>
+
+            </div>
+
+          </div>
+
+        </section>
+
       </main>
 
-      {/* ================= SIMPLE FOOTER ================= */}
+      {/* FOOTER */}
 
-      <footer className="border-t border-slate-200 bg-white">
-        <div className="mx-auto max-w-7xl px-6 py-8 lg:px-8">
+      <footer className="border-t border-white/10 bg-[#060B18]">
 
-          <div className="flex flex-col items-center justify-between gap-4 text-center sm:flex-row sm:text-left">
+        <div className="max-w-7xl mx-auto px-6 lg:px-8 py-10">
+
+          <div className="flex flex-col md:flex-row justify-between items-center gap-7">
 
             <div className="flex items-center gap-3">
-              <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-slate-950">
-                <div className="h-3.5 w-3.5 rounded bg-white" />
+
+              <div className="h-11 w-11 rounded-xl bg-gradient-to-br from-blue-500 to-cyan-400 flex items-center justify-center">
+                <span className="font-black text-xl">T</span>
               </div>
 
-              <span className="text-lg font-bold text-slate-950">
-                TeamFlow
-              </span>
+              <div>
+                <h3 className="font-bold text-lg">TeamFlow</h3>
+                <p className="text-xs text-slate-500">
+                  Management Application
+                </p>
+              </div>
+
             </div>
 
-            <p className="text-sm text-slate-500">
+            <div className="flex flex-wrap justify-center gap-7 text-sm text-slate-400">
+
+              <a href="#features" className="hover:text-cyan-300 transition">
+                Features
+              </a>
+
+              <a href="#workflow" className="hover:text-cyan-300 transition">
+                Workflow
+              </a>
+
+              <a href="#access" className="hover:text-cyan-300 transition">
+                Access Control
+              </a>
+
+              <button onClick={goToLogin} className="hover:text-cyan-300 transition">
+                Sign In
+              </button>
+
+            </div>
+
+          </div>
+
+          <div className="border-t border-white/10 mt-9 pt-7 flex flex-col sm:flex-row justify-between items-center gap-3 text-xs text-slate-500">
+
+            <p>
               © {new Date().getFullYear()} TeamFlow. All rights reserved.
             </p>
 
+            <p>
+              Built for better teamwork and productivity.
+            </p>
+
           </div>
+
         </div>
+
       </footer>
+
     </div>
   );
 };
 
-/* ================= FEATURE CARD ================= */
 
-const FeatureCard = ({ icon: Icon, title, description }) => {
+/* ROLE CARD COMPONENT */
+
+const RoleCard = ({
+  role,
+  title,
+  description,
+  icon: Icon,
+  items,
+  color,
+}) => {
+
+  const colors = {
+    blue: "text-blue-400 bg-blue-500/10 border-blue-400/20",
+    cyan: "text-cyan-400 bg-cyan-500/10 border-cyan-400/20",
+    emerald: "text-emerald-400 bg-emerald-500/10 border-emerald-400/20",
+  };
+
   return (
-    <div className="group rounded-2xl border border-slate-200 bg-white p-7 transition duration-300 hover:-translate-y-1 hover:border-slate-300 hover:shadow-xl hover:shadow-slate-900/5">
 
-      <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-slate-100 text-slate-800 transition group-hover:bg-slate-950 group-hover:text-white">
-        <Icon size={21} />
-      </div>
+    <div className="group rounded-2xl border border-white/10 bg-[#14213D] p-7 hover:-translate-y-2 hover:border-blue-400/30 transition duration-300">
 
-      <h3 className="mt-6 text-lg font-bold text-slate-950">
-        {title}
-      </h3>
+      <div className="flex justify-between items-center">
 
-      <p className="mt-3 text-sm leading-6 text-slate-600">
-        {description}
-      </p>
-    </div>
-  );
-};
-
-/* ================= WORKFLOW STEP ================= */
-
-const WorkflowStep = ({ number, title, description }) => {
-  return (
-    <div className="group flex gap-5 rounded-2xl border border-white/10 bg-white/[0.04] p-5 transition hover:bg-white/[0.07]">
-
-      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-white text-xs font-bold text-slate-950">
-        {number}
-      </div>
-
-      <div>
-        <h3 className="font-semibold text-white">
-          {title}
-        </h3>
-
-        <p className="mt-1 text-sm leading-6 text-slate-400">
-          {description}
-        </p>
-      </div>
-    </div>
-  );
-};
-
-/* ================= ROLE CARD ================= */
-
-const RoleCard = ({ role, title, description, items }) => {
-  return (
-    <div className="rounded-2xl border border-slate-200 bg-white p-6 transition hover:shadow-lg">
-
-      <div className="flex items-center justify-between">
-        <span className="rounded-full bg-slate-100 px-3 py-1 text-[10px] font-bold tracking-wider text-slate-600">
+        <span className="text-xs font-bold tracking-widest text-slate-400">
           {role}
         </span>
 
-        <ShieldCheck
-          size={18}
-          className="text-slate-300"
-        />
+        <ShieldCheck size={19} className="text-slate-500" />
+
       </div>
 
-      <h3 className="mt-5 text-xl font-bold text-slate-950">
+      <div className={`mt-6 h-14 w-14 rounded-2xl border flex items-center justify-center ${colors[color]}`}>
+        <Icon size={26} />
+      </div>
+
+      <h3 className="mt-6 text-xl font-bold">
         {title}
       </h3>
 
-      <p className="mt-2 text-sm text-slate-500">
+      <p className="mt-3 text-sm leading-7 text-slate-400 min-h-[70px]">
         {description}
       </p>
 
-      <div className="mt-5 space-y-2.5">
-        {items.map((item) => (
-          <div
-            key={item}
-            className="flex items-center gap-2 text-sm text-slate-600"
-          >
-            <Check
-              size={15}
-              className="shrink-0 text-emerald-600"
-            />
+      <div className="border-t border-white/10 mt-6 pt-6 space-y-4">
 
-            <span>{item}</span>
+        {items.map((item) => (
+
+          <div key={item} className="flex items-center gap-3">
+
+            <div className="h-5 w-5 shrink-0 rounded-full bg-emerald-500/10 flex items-center justify-center">
+              <Check size={13} className="text-emerald-400" />
+            </div>
+
+            <span className="text-sm text-slate-300">
+              {item}
+            </span>
+
           </div>
+
         ))}
+
       </div>
+
     </div>
+
   );
 };
 

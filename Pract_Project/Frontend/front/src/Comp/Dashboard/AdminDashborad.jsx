@@ -46,7 +46,7 @@ function AdminDashboard() {
 
         const teamList = teamResponse.data.data || [];
         setTeams(teamList);
-console.log(teamList  )
+console.log(teamList)
         // Get employees from every team
         const allEmployees = [];
 
